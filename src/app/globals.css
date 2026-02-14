@@ -1,26 +1,43 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-studio-black: #050505;
+  --color-studio-gold: #D4AF37;
+  --color-studio-gold-dim: #8A7122;
+  --color-studio-blue: #00F0FF;
+  --color-studio-slate: #1A1A24;
+
+  --font-display: "Cinzel", serif;
+  --font-sans: "Inter", sans-serif;
+
+  --animate-spin-slow: spin 8s linear infinite;
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  --image-chess-gradient: radial-gradient(circle at center, #1A1A24 0%, #050505 100%);
+  --image-gold-glow: conic-gradient(from 180deg at 50% 50%, #D4AF37 0deg, #8A7122 180deg, #D4AF37 360deg);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root {
+  --background: #050505;
+  --foreground: #ededed;
+  --font-inter: 'Inter', sans-serif;
+  --font-cinzel: 'Cinzel', serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
+    --background: #050505;
     --foreground: #ededed;
   }
 }
 
 body {
-  background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+  font-family: var(--font-inter);
+  overflow-x: hidden;
+}
+
+@utility text-glow {
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
 }
